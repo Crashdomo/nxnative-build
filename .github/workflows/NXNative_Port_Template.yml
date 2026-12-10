@@ -116,11 +116,11 @@ jobs:
           if [ "$BASE_FORMAT" = "nsz" ]; then
             "$RUNNER_TEMP/nx-venv/bin/nsz" -D --keys "$RUNNER_TEMP/prod.keys" -o "$OUT" "$GAME_DIR/base.nsz"
           else
-            cp "$GAME_DIR/base.nsp" "$OUT/base.nsp"
+            mv "$GAME_DIR/base.nsp" "$OUT/base.nsp"
           fi
 
           if [ -f "$GAME_DIR/update.nsp" ]; then
-            cp "$GAME_DIR/update.nsp" "$OUT/"
+            mv "$GAME_DIR/update.nsp" "$OUT/"
           fi
 
           ls -lh "$OUT"
@@ -139,6 +139,9 @@ jobs:
           DM_NO_BC_ASTC: all
         run: |
           set -euo pipefail
+          sudo rm -rf /Library/Developer/CoreSimulator/Volumes/* /Users/runner/hostedtoolcache/* /usr/local/share/dotnet || true
+          df -h /Users/runner
+
           "$RUNNER_TEMP/nx-venv/bin/python" scripts/build_ipa_from_nsp.py "$RUNNER_TEMP/game_nsp" -k "$RUNNER_TEMP/prod.keys" --allow-other-metal -o "$RUNNER_TEMP/${{ inputs.game_name }}.ipa"
 
       - name: Upload unsigned IPA and build diagnostics
