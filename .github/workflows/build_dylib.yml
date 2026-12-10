@@ -1,0 +1,21 @@
+name: Build Cheat Enabler Dylib
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Compile dylib
+        run: |
+          cat << 'EOF' > init.c
+          #include <stdlib.h>
+          __attribute__((constructor))
+          static void init(void) {
+              setenv("DM_CHEATS", "/var/mobile/Containers/Data/Application/52FFF2FD-0F0B-4F98-9415-581366BF2D14/Documents/cheats", 1);
+          }
+          EOF
+          clang -dynamiclib -arch arm64 -isysroot $(xcrun --sdk iphoneos --show-sdk-path) -miphoneos-version-min=15.0 init.c -o enable_cheats.dylib
+      - name: Upload dylib
+        uses: actions/upload-artifact@v4
+        with:
+          name: enable_cheats
+          path: enable_cheats.dylib
