@@ -78,7 +78,8 @@ jobs:
             test -n "${!name}" || { echo "Missing required secret: $name"; exit 1; }
           done
 
-          "$RUNNER_TEMP/nx-venv/bin/gdown" "$BASE_URL" -O "$GAME_DIR/base.$BASE_FORMAT"
+          curl -fL -A "Mozilla/5.0" "$BASE_URL" -o "$GAME_DIR/base.$BASE_FORMAT"
+
 
           if [ -n "${UPDATE_URL:-}" ]; then
             "$RUNNER_TEMP/nx-venv/bin/gdown" "$UPDATE_URL" -O "$GAME_DIR/update.nsp"
