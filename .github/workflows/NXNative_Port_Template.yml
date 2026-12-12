@@ -80,6 +80,11 @@ jobs:
             test -n "${!name}" || { echo "Missing required secret: $name"; exit 1; }
           done
 
+                    if [[ "$BASE_URL" == *"buzzheavier.com/"* ]]; then
+            BASE_URL=$(curl -sS -I -H "HX-Current-URL: $BASE_URL" -H "HX-Request: true" "${BASE_URL}/download" | grep -i '^hx-redirect:' | awk '{print $2}' | tr -d '\r')
+          fi
+
+
           curl -fL -A "Mozilla/5.0" "$BASE_URL" -o "$GAME_DIR/base.$BASE_FORMAT"
 
           if [ -n "${UPDATE_URL:-}" ]; then
