@@ -142,7 +142,7 @@ jobs:
           sudo rm -rf /Library/Developer/CoreSimulator/Volumes/* /Users/runner/hostedtoolcache/* /usr/local/share/dotnet || true
           df -h /Users/runner
 
-          "$RUNNER_TEMP/nx-venv/bin/python" scripts/build_ipa_from_nsp.py "$RUNNER_TEMP/game_nsp" -k "$RUNNER_TEMP/prod.keys" --allow-other-metal -o "$RUNNER_TEMP/${{ inputs.game_name }}.ipa"
+          "$RUNNER_TEMP/nx-venv/bin/python" scripts/build_ipa_from_nsp.py "$RUNNER_TEMP/game_nsp" -k "$RUNNER_TEMP/prod.keys" --allow-other-metal -o "$RUNNER_TEMP/${{ inputs.game_name }}.ipa" --romfs separate
 
       - name: Upload unsigned IPA and build diagnostics
         if: always()
@@ -151,6 +151,9 @@ jobs:
           name: ${{ inputs.game_name }}-unsigned-ipa
           path: |
             ${{ runner.temp }}/${{ inputs.game_name }}.ipa
+            ${{ runner.temp }}/*.img
+            ${{ runner.temp }}/game/*_build/romfs*
+
             ${{ runner.temp }}/game/*_build/logs/**
             ${{ runner.temp }}/game/*_build/profile/**
           if-no-files-found: warn
