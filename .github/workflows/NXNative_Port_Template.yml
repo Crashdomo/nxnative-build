@@ -155,13 +155,16 @@ jobs:
 
           "$RUNNER_TEMP/nx-venv/bin/python" scripts/build_ipa_from_nsp.py "$RUNNER_TEMP/game_nsp" -k "$RUNNER_TEMP/prod.keys" --allow-other-metal -o "$RUNNER_TEMP/${{ inputs.game_name }}.ipa" --romfs separate
 
-      - name: Release unsigned IPA
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ inputs.game_name }}-build-${{ github.run_number }}
-          name: ${{ inputs.game_name }} Build #${{ github.run_number }}
-          prerelease: true
-          files: ${{ runner.temp }}/${{ inputs.game_name }}.ipa
+      - name: Upload unsigned IPA to Buzzheavier
+        env:
+          BUZZ_TOKEN: ${{ secrets.BUZZHEAVIER_ACCOUNT_ID }}
+        run: |
+          IPA_FILE="$RUNNER_TEMP/${{ inputs.game_name }}.ipa"
+          FILE_NAME="${{ inputs.game_name }}.ipa"
+          RESPONSE=$(curl -sS -T "$IPA_FILE" -H "Authorization: Bearer $BUZZ_TOKEN" "https://w.buzzheavier.com/$FILE_NAME")
+
+          echo "Buzzheavier response: $RESPONSE"
+
 
 
       - name: Remove temporary keys
