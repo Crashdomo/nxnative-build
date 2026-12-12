@@ -30,7 +30,7 @@ on:
         default: "nsz"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -155,20 +155,14 @@ jobs:
 
           "$RUNNER_TEMP/nx-venv/bin/python" scripts/build_ipa_from_nsp.py "$RUNNER_TEMP/game_nsp" -k "$RUNNER_TEMP/prod.keys" --allow-other-metal -o "$RUNNER_TEMP/${{ inputs.game_name }}.ipa" --romfs separate
 
-      - name: Upload unsigned IPA and build diagnostics
-        if: always()
-        uses: actions/upload-artifact@v4
+      - name: Release unsigned IPA
+        uses: softprops/action-gh-release@v2
         with:
-          name: ${{ inputs.game_name }}-unsigned-ipa
-          path: |
-            ${{ runner.temp }}/${{ inputs.game_name }}.ipa
-            ${{ runner.temp }}/*.img
-            ${{ runner.temp }}/game/*_build/romfs*
+          tag_name: ${{ inputs.game_name }}-build-${{ github.run_number }}
+          name: ${{ inputs.game_name }} Build #${{ github.run_number }}
+          prerelease: true
+          files: ${{ runner.temp }}/${{ inputs.game_name }}.ipa
 
-            ${{ runner.temp }}/game/*_build/logs/**
-            ${{ runner.temp }}/game/*_build/profile/**
-          if-no-files-found: warn
-          retention-days: 7
 
       - name: Remove temporary keys
         if: always()
