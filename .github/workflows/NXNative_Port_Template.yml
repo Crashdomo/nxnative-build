@@ -95,11 +95,13 @@ jobs:
           }
 
           REAL_BASE_URL=$(resolve_url "$BASE_URL")
-          curl -fL -A "Mozilla/5.0" "$REAL_BASE_URL" -o "$GAME_DIR/base.$BASE_FORMAT"
+          curl -fL -A "Mozilla/5.0" -e "$BASE_URL" "$REAL_BASE_URL" -o "$GAME_DIR/base.$BASE_FORMAT"
+
 
           if [ -n "${UPDATE_URL:-}" ]; then
             REAL_UPDATE_URL=$(resolve_url "$UPDATE_URL")
-            curl -fL -A "Mozilla/5.0" "$REAL_UPDATE_URL" -o "$GAME_DIR/update.nsp"
+          curl -fL -A "Mozilla/5.0" -e "$UPDATE_URL" "$REAL_UPDATE_URL" -o "$GAME_DIR/update.nsp"
+
           else
             echo "No UPDATE_URL secret set, continuing with base only"
           fi
