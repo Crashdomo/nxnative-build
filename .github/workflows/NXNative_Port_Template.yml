@@ -90,7 +90,8 @@ jobs:
             echo "No UPDATE_URL secret set, continuing with base only"
           fi
                     if [ -n "${DLC_URL:-}" ]; then
-            "$RUNNER_TEMP/nx-venv/bin/gdown" --fuzzy "$DLC_URL" -O "$GAME_DIR/dlc.zip"
+                        "$RUNNER_TEMP/nx-venv/bin/gdown" "$DLC_URL" -O "$GAME_DIR/dlc.zip"
+
             unzip -o "$GAME_DIR/dlc.zip" -d "$GAME_DIR"
             rm -f "$GAME_DIR/dlc.zip"
           else
