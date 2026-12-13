@@ -41,8 +41,9 @@ jobs:
       - name: Check out NXNative No-BC
         uses: actions/checkout@v4
         with:
-          repository: mianmuhammadse/nxnative
-          ref: no-bc
+          repository: seedds/nxnative
+          ref: main
+
           path: nxnative
 
       - name: Check available disk space
@@ -170,13 +171,7 @@ jobs:
           RESPONSE=$(curl -sS -T "$IPA_FILE" -H "Authorization: Bearer $BUZZ_TOKEN" "https://w.buzzheavier.com/$FILE_NAME")
 
           echo "Buzzheavier response: $RESPONSE"
-          ROMFS_FILE=$(find "$RUNNER_TEMP/game_nsp" -name "RomFS.img" | head -n 1)
-          ROMFS_NAME="${{ inputs.game_name }}_RomFS.img"
-          if [ -n "$ROMFS_FILE" ]; then
-            ROMFS_RESP=$(curl -sS -T "$ROMFS_FILE" -H "Authorization: Bearer $BUZZ_TOKEN" "https://w.buzzheavier.com/$ROMFS_NAME")
-            echo "RomFS Buzzheavier response: $ROMFS_RESP"
-          fi
-
+ 
 
 
       - name: Remove temporary keys
