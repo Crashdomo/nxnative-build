@@ -87,10 +87,10 @@ jobs:
 
 
 
-          curl -fL -A "Mozilla/5.0" "$BASE_URL" -o "$GAME_DIR/base.$BASE_FORMAT"
-
+          curl -fL --retry 15 --retry-delay 5 --retry-all-errors -C - -A "Mozilla/5.0" "$BASE_URL" -o "$GAME_DIR/base.$BASE_FORMAT"
           if [ -n "${UPDATE_URL:-}" ]; then
-            curl -fL -A "Mozilla/5.0" "$UPDATE_URL" -o "$GAME_DIR/update.nsp"
+            curl -fL --retry 15 --retry-delay 5 --retry-all-errors -C - -A "Mozilla/5.0" "$UPDATE_URL" -o "$GAME_DIR/update.nsp"
+
           else
             echo "No UPDATE_URL secret set, continuing with base only"
           fi
